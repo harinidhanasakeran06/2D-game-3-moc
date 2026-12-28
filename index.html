@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G0585: Cuckoo Bellows</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <!-- Top HUD -->
+    <header id="hud" aria-label="Game HUD">
+      <div class="hud-group hud-left">
+        <div class="badge" id="level-badge">LVL 1</div>
+        <div class="lives" id="lives-display" aria-label="Lives">
+          <span class="heart">❤</span>
+          <span class="heart">❤</span>
+          <span class="heart">❤</span>
+        </div>
+        <div class="gauge-card">
+          <div class="gauge-label">
+            <span>LEFT HEARTH</span>
+            <span id="left-temp-text">28%</span>
+          </div>
+          <div class="gauge-track">
+            <div class="target-zone" id="left-target-zone"></div>
+            <div class="gauge-fill temp-fill" id="left-temp-bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-group hud-center">
+        <div class="forge-goal">
+          <div class="goal-label" id="goal-label">HOLD BOTH IN ZONE</div>
+          <div class="goal-track">
+            <div class="goal-fill" id="goal-bar"></div>
+          </div>
+        </div>
+        <div class="airflow-readout">
+          <span class="air-chip">L AIR: <strong id="left-air-text">0</strong></span>
+          <span class="air-chip">R AIR: <strong id="right-air-text">0</strong></span>
+        </div>
+      </div>
+
+      <div class="hud-group hud-right">
+        <div class="gauge-card">
+          <div class="gauge-label">
+            <span>RIGHT HEARTH</span>
+            <span id="right-temp-text">28%</span>
+          </div>
+          <div class="gauge-track">
+            <div class="target-zone" id="right-target-zone"></div>
+            <div class="gauge-fill temp-fill" id="right-temp-bar"></div>
+          </div>
+        </div>
+        <button id="friction-btn" class="hud-btn high" title="Toggle Room Friction (F)">
+          HIGH FRICTION
+        </button>
+        <button id="mute-btn" class="hud-btn icon-btn" title="Toggle Sound (M)">🔊</button>
+        <button id="restart-btn" class="hud-btn icon-btn" title="Instant Restart (R)">↻</button>
+      </div>
+    </header>
+
+    <!-- Main Canvas -->
+    <div id="canvas-wrap">
+      <canvas id="game-canvas" width="1280" height="720"></canvas>
+
+      <!-- Start / Menu Overlay -->
+      <div id="start-overlay" class="overlay visible">
+        <div class="panel">
+          <div class="eyebrow">G0585 • CLOCKMAKER ATTIC</div>
+          <h1>Cuckoo Bellows</h1>
+          <p class="subtitle">
+            Pump the dual air bladders to heat both connected hearths into the golden target zone without overheating—and switch room friction to outmaneuver the attic!
+          </p>
+          <div class="controls-grid">
+            <div><kbd>WASD</kbd> / <kbd>←↑→↓</kbd> Move</div>
+            <div><kbd>Q</kbd> / <kbd>E</kbd> or <kbd>Click</kbd> Pump Bladders</div>
+            <div><kbd>F</kbd> / <kbd>Shift</kbd> Switch Friction</div>
+            <div><kbd>R</kbd> Instant Restart</div>
+          </div>
+          <div class="btn-row">
+            <button id="start-lvl1-btn" class="primary-btn">Play Level 1 (Tutorial)</button>
+            <button id="start-lvl2-btn" class="secondary-btn">Play Level 2 (Chaos)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Win Overlay -->
+      <div id="win-overlay" class="overlay">
+        <div class="panel win-panel">
+          <div class="eyebrow" id="win-eyebrow">LEVEL 1 COMPLETE</div>
+          <h2 id="win-title">Hearths Harmonized!</h2>
+          <p id="win-message" class="subtitle">
+            Both forge hearths held steady at peak clockmaker temperature.
+          </p>
+          <div class="btn-row">
+            <button id="next-level-btn" class="primary-btn">Next Level →</button>
+            <button id="win-restart-btn" class="secondary-btn">Replay (R)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lose Overlay -->
+      <div id="lose-overlay" class="overlay">
+        <div class="panel lose-panel">
+          <div class="eyebrow" id="lose-eyebrow">FORGE FAILURE</div>
+          <h2 id="lose-title">Overheated!</h2>
+          <p id="lose-message" class="subtitle">
+            One of the hearths exceeded its safe temperature limit.
+          </p>
+          <div class="btn-row">
+            <button id="lose-restart-btn" class="primary-btn">Instant Restart (R)</button>
+            <button id="lose-menu-btn" class="secondary-btn">Level Select</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Controls Strip -->
+    <footer id="footer-bar">
+      <span><kbd>WASD</kbd>/<kbd>Arrows</kbd> Move</span>
+      <span><kbd>Q</kbd>/<kbd>Z</kbd> Left Bladder</span>
+      <span><kbd>E</kbd>/<kbd>C</kbd> Right Bladder</span>
+      <span><kbd>Space</kbd> Nearest Bladder</span>
+      <span><kbd>Mouse</kbd> Click Bladders</span>
+      <span><kbd>F</kbd> High / Zero Friction</span>
+      <span><kbd>R</kbd> Restart</span>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
